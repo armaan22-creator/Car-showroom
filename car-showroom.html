@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCE — Luxury Automobiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Neue+Haas+Grotesk+Display+Pro:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a08;
+    --off-white: #f5f2ec;
+    --cream: #e8e2d5;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --grey: #6b6b60;
+    --mid: #2a2a25;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95) 0%, transparent 100%);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--off-white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 48px; list-style: none; }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    position: relative;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      linear-gradient(135deg, #0a0a08 0%, #16150f 50%, #0a0a08 100%);
+  }
+  .hero-car {
+    position: absolute;
+    right: -5%;
+    bottom: 8%;
+    width: 72%;
+    animation: floatCar 6s ease-in-out infinite;
+    filter: drop-shadow(0 40px 80px rgba(201,168,76,0.15));
+  }
+  @keyframes floatCar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+  /* SVG car placeholder */
+  .hero-car svg { width: 100%; height: auto; }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 60px 90px;
+    max-width: 560px;
+    animation: heroIn 1.2s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  @keyframes heroIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.92;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(245,242,236,0.55);
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 20px; align-items: center; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.3s, transform 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.3s, gap 0.3s;
+  }
+  .btn-ghost::after { content: '→'; font-size: 14px; }
+  .btn-ghost:hover { opacity: 1; gap: 16px; }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px; bottom: 90px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    animation: heroIn 1.4s 0.2s ease forwards;
+    opacity: 0;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--off-white);
+    line-height: 1;
+  }
+  .stat-num span { font-size: 20px; color: var(--gold); }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.3);
+    animation: fadeIn 2s 1s ease forwards;
+    opacity: 0;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-bar {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--black);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+  .marquee-item::after { content: '◆'; font-size: 6px; }
+
+  /* ─── FLEET ─── */
+  .section-fleet {
+    padding: 120px 60px;
+    position: relative;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-link {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.3s;
+  }
+  .section-link:hover { gap: 16px; }
+  .section-link::after { content: '→'; }
+
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px;
+  }
+  .car-card {
+    background: var(--mid);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    group: true;
+  }
+  .car-card:first-child {
+    grid-row: span 2;
+  }
+  .car-card-inner {
+    padding: 40px 36px 36px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+    position: relative;
+    z-index: 2;
+  }
+  .car-card:first-child .car-card-inner { min-height: 580px; }
+  .car-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+  }
+  .car-card:hover .car-bg { transform: scale(1.08); opacity: 0.5; }
+  .car-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,8,0.9) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  /* Car illustration backgrounds */
+  .bg-gt { background: radial-gradient(ellipse at center, #1a1a10 0%, #0a0a08 100%); }
+  .bg-roadster { background: radial-gradient(ellipse at center, #0f1a1a 0%, #0a0a08 100%); }
+  .bg-suv { background: radial-gradient(ellipse at center, #1a100f 0%, #0a0a08 100%); }
+  .bg-coupe { background: radial-gradient(ellipse at center, #0f0f1a 0%, #0a0a08 100%); }
+  .bg-sedan { background: radial-gradient(ellipse at center, #1a1510 0%, #0a0a08 100%); }
+
+  .car-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 5px 12px;
+    align-self: flex-start;
+  }
+  .car-tag-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .car-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 52px);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .car-model {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 20px;
+  }
+  .car-specs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .spec-item { }
+  .spec-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--off-white);
+    line-height: 1;
+  }
+  .spec-val small { font-size: 12px; color: var(--grey); }
+  .spec-key { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--grey); margin-top: 2px; }
+  .car-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold-light);
+  }
+  .car-price small { font-size: 12px; color: var(--grey); vertical-align: middle; margin-right: 4px; }
+  .car-svg {
+    width: 100%;
+    margin: 20px 0;
+    filter: drop-shadow(0 20px 40px rgba(201,168,76,0.2));
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+  .car-card:hover .car-svg {
+    transform: scale(1.04) translateY(-6px);
+    filter: drop-shadow(0 30px 60px rgba(201,168,76,0.35));
+  }
+  .car-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    text-decoration: none;
+    border-top: 1px solid rgba(245,242,236,0.1);
+    padding-top: 20px;
+    margin-top: auto;
+    transition: color 0.3s, gap 0.3s;
+  }
+  .car-btn::after { content: '→'; color: var(--gold); transition: transform 0.3s; }
+  .car-btn:hover { color: var(--gold); gap: 16px; }
+  .car-btn:hover::after { transform: translateX(4px); }
+
+  /* ─── EXPERIENCE ─── */
+  .section-experience {
+    padding: 120px 60px;
+    background: var(--mid);
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .exp-visual {
+    position: relative;
+    height: 500px;
+  }
+  .exp-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .exp-circle:nth-child(1) {
+    width: 500px; height: 500px;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: rotate 20s linear infinite;
+  }
+  .exp-circle:nth-child(2) {
+    width: 350px; height: 350px;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: rotate 15s linear infinite reverse;
+    border-color: rgba(201,168,76,0.08);
+  }
+  @keyframes rotate { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+  .exp-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    z-index: 2;
+  }
+  .exp-big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--off-white);
+    opacity: 0.06;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .feature-item {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(245,242,236,0.06);
+    align-items: flex-start;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .feature-item:hover { padding-left: 12px; }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.6;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .feature-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 6px;
+  }
+  .feature-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: rgba(245,242,236,0.45);
+  }
+
+  /* ─── TESTIMONIAL ─── */
+  .section-testimonial {
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    color: var(--off-white);
+    position: relative;
+    z-index: 2;
+  }
+  .testimonial-author {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .testimonial-bg {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* ─── CONTACT STRIP ─── */
+  .section-contact {
+    padding: 80px 60px;
+    background: var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .contact-left .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 60px);
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .contact-left .contact-sub {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(10,10,8,0.6);
+  }
+  .contact-right { display: flex; gap: 16px; align-items: center; }
+  .btn-dark {
+    background: var(--black);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.3s, transform 0.3s;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: var(--mid); transform: translateY(-2px); }
+  .btn-outline-dark {
+    border: 1px solid var(--black);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 15px 40px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-outline-dark:hover { background: var(--black); color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060604;
+    padding: 72px 60px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(245,242,236,0.06);
+    margin-bottom: 40px;
+  }
+  .footer-brand p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: rgba(245,242,236,0.35);
+    margin-top: 20px;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 11px;
+    color: rgba(245,242,236,0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--off-white); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 10px; color: rgba(245,242,236,0.2); letter-spacing: 0.1em; }
+  .footer-socials { display: flex; gap: 24px; }
+  .footer-socials a {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.3);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-socials a:hover { color: var(--gold); }
+
+  /* ─── FADE IN ON SCROLL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VEL<span>O</span>CE</a>
+  <ul class="nav-links">
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Test Drive</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Animated SVG car -->
+  <div class="hero-car">
+    <svg viewBox="0 0 900 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Car body -->
+      <ellipse cx="450" cy="340" rx="380" ry="18" fill="rgba(201,168,76,0.08)" />
+      <!-- Main body -->
+      <path d="M80 260 L120 200 L200 155 L340 130 L520 128 L660 145 L760 175 L820 230 L820 280 L80 280 Z" fill="#1a1a14" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+      <!-- Roof / cabin -->
+      <path d="M200 200 L270 148 L380 128 L520 126 L620 138 L700 170 L740 200 L220 200 Z" fill="#222218" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <!-- Windshield -->
+      <path d="M280 196 L310 152 L390 133 L520 131 L590 138 L640 160 L660 196 Z" fill="rgba(180,230,255,0.06)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Side windows -->
+      <path d="M220 196 L250 164 L285 148 L308 152 L282 196 Z" fill="rgba(180,230,255,0.05)" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+      <path d="M660 196 L668 162 L720 172 L736 196 Z" fill="rgba(180,230,255,0.05)" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+      <!-- Door lines -->
+      <line x1="430" y1="196" x2="455" y2="280" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <line x1="580" y1="190" x2="600" y2="280" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+      <!-- Hood -->
+      <path d="M80 260 L120 200 L200 196 L80 280 Z" fill="#161610" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <!-- Trunk -->
+      <path d="M760 175 L820 230 L820 280 L740 280 L740 196 Z" fill="#161610" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <!-- Front grille -->
+      <rect x="82" y="242" width="50" height="22" rx="3" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+      <line x1="82" y1="253" x2="132" y2="253" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+      <!-- Headlights -->
+      <path d="M88 232 L130 225 L130 242 L88 248 Z" fill="rgba(255,240,200,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+      <ellipse cx="106" cy="237" rx="12" ry="6" fill="rgba(255,240,200,0.08)" />
+      <!-- Taillights -->
+      <path d="M792 218 L820 225 L820 245 L792 240 Z" fill="rgba(255,60,60,0.2)" stroke="rgba(255,100,100,0.5)" stroke-width="1"/>
+      <!-- Wheels -->
+      <circle cx="210" cy="285" r="52" fill="#111111" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+      <circle cx="210" cy="285" r="36" fill="#0d0d0d" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <circle cx="210" cy="285" r="14" fill="#1a1a14" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+      <!-- Wheel spokes front -->
+      <line x1="210" y1="249" x2="210" y2="285" stroke="rgba(201,168,76,0.35)" stroke-width="2"/>
+      <line x1="210" y1="285" x2="210" y2="321" stroke="rgba(201,168,76,0.35)" stroke-width="2"/>
+      <line x1="174" y1="285" x2="246" y2="285" stroke="rgba(201,168,76,0.35)" stroke-width="2"/>
+      <line x1="185" y1="259" x2="235" y2="311" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <line x1="235" y1="259" x2="185" y2="311" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <!-- Rear wheel -->
+      <circle cx="680" cy="285" r="52" fill="#111111" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+      <circle cx="680" cy="285" r="36" fill="#0d0d0d" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <circle cx="680" cy="285" r="14" fill="#1a1a14" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+      <line x1="680" y1="249" x2="680" y2="285" stroke="rgba(201,168,76,0.35)" stroke-width="2"/>
+      <line x1="680" y1="285" x2="680" y2="321" stroke="rgba(201,168,76,0.35)" stroke-width="2"/>
+      <line x1="644" y1="285" x2="716" y2="285" stroke="rgba(201,168,76,0.35)" stroke-width="2"/>
+      <line x1="655" y1="259" x2="705" y2="311" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <line x1="705" y1="259" x2="655" y2="311" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <!-- Gold accent stripe -->
+      <path d="M140 260 L760 260" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+      <!-- Brand emblem -->
+      <circle cx="450" cy="128" r="12" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+      <text x="450" y="133" text-anchor="middle" fill="rgba(201,168,76,0.8)" font-size="10" font-family="serif">V</text>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Collection 2025</div>
+    <h1 class="hero-title">The Art of<br><em>Pure Motion</em></h1>
+    <p class="hero-desc">Where engineering precision meets sculptural elegance. Each Veloce automobile is hand-crafted to transcend the ordinary — a synthesis of raw power and refined beauty.</p>
+    <div class="hero-actions">
+      <a href="#fleet" class="btn-primary">Explore Collection</a>
+      <a href="#experience" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">720<span>hp</span></div>
+      <div class="stat-label">Peak Power</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2.8<span>s</span></div>
+      <div class="stat-label">0 – 100 km/h</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">312<span>km/h</span></div>
+      <div class="stat-label">Top Speed</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <div class="marquee-item">Grand Tourer</div>
+    <div class="marquee-item">Veloce GT-R</div>
+    <div class="marquee-item">Bespoke Interiors</div>
+    <div class="marquee-item">Hand-Crafted Excellence</div>
+    <div class="marquee-item">2025 Collection</div>
+    <div class="marquee-item">700+ Horsepower</div>
+    <div class="marquee-item">Grand Tourer</div>
+    <div class="marquee-item">Veloce GT-R</div>
+    <div class="marquee-item">Bespoke Interiors</div>
+    <div class="marquee-item">Hand-Crafted Excellence</div>
+    <div class="marquee-item">2025 Collection</div>
+    <div class="marquee-item">700+ Horsepower</div>
+  </div>
+</div>
+
+<!-- FLEET -->
+<section class="section-fleet" id="fleet">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">The <em>Fleet</em></h2>
+    </div>
+    <a href="#" class="section-link">View All Models</a>
+  </div>
+
+  <div class="fleet-grid reveal">
+
+    <!-- Card 1: Large -->
+    <div class="car-card">
+      <div class="car-bg bg-gt"></div>
+      <div class="car-overlay"></div>
+      <div class="car-card-inner">
+        <div class="car-tag"><span class="car-tag-dot"></span>Featured</div>
+        <div>
+          <svg class="car-svg" viewBox="0 0 700 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="350" cy="242" rx="300" ry="12" fill="rgba(201,168,76,0.06)"/>
+            <path d="M60 200 L90 155 L160 118 L280 100 L420 98 L540 112 L630 145 L670 185 L670 215 L60 215Z" fill="#1c1c14" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+            <path d="M155 155 L210 118 L310 100 L430 98 L510 108 L560 128 L590 155 L170 155Z" fill="#242418" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <path d="M215 152 L240 120 L315 103 L435 101 L490 110 L530 130 L545 152Z" fill="rgba(160,210,240,0.05)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+            <circle cx="175" cy="220" r="38" fill="#0d0d0d" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <circle cx="175" cy="220" r="26" fill="#111" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <circle cx="175" cy="220" r="10" fill="#1a1a14" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+            <line x1="175" y1="194" x2="175" y2="246" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="149" y1="220" x2="201" y2="220" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="157" y1="202" x2="193" y2="238" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <line x1="193" y1="202" x2="157" y2="238" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <circle cx="545" cy="220" r="38" fill="#0d0d0d" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <circle cx="545" cy="220" r="26" fill="#111" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <circle cx="545" cy="220" r="10" fill="#1a1a14" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+            <line x1="545" y1="194" x2="545" y2="246" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="519" y1="220" x2="571" y2="220" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="527" y1="202" x2="563" y2="238" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <line x1="563" y1="202" x2="527" y2="238" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <path d="M110 198 L670 198" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+            <path d="M66 198 L86 178 L96 182 L80 200Z" fill="rgba(255,240,180,0.15)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+            <path d="M640 175 L665 185 L665 200 L640 195Z" fill="rgba(255,60,60,0.2)" stroke="rgba(255,100,100,0.4)" stroke-width="1"/>
+          </svg>
+          <div class="car-name">Veloce GT-R</div>
+          <div class="car-model">Grand Tourer · 2025</div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div class="spec-val">720<small>hp</small></div>
+              <div class="spec-key">Engine</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">2.8<small>s</small></div>
+              <div class="spec-key">0–100</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">312<small>km/h</small></div>
+              <div class="spec-key">Top Speed</div>
+            </div>
+          </div>
+          <div class="car-price"><small>from</small>€ 248,000</div>
+        </div>
+        <a href="#" class="car-btn">Configure Yours</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="car-card">
+      <div class="car-bg bg-roadster"></div>
+      <div class="car-overlay"></div>
+      <div class="car-card-inner">
+        <div class="car-tag"><span class="car-tag-dot"></span>New</div>
+        <div>
+          <svg class="car-svg" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="250" cy="185" rx="220" ry="10" fill="rgba(201,168,76,0.05)"/>
+            <path d="M30 165 L60 130 L120 105 L220 92 L340 91 L430 108 L475 140 L475 170 L30 170Z" fill="#1a1a12" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+            <path d="M118 128 L160 100 L230 90 L345 89 L410 102 L445 120 L455 130 L130 130Z" fill="#1e1e16" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+            <path d="M156 128 L178 105 L238 93 L346 91 L398 104 L425 122 L430 130 L162 130Z" fill="rgba(160,210,240,0.04)" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+            <circle cx="120" cy="172" r="30" fill="#0d0d0d" stroke="rgba(201,168,76,0.45)" stroke-width="1.5"/>
+            <circle cx="120" cy="172" r="20" fill="#111" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+            <circle cx="120" cy="172" r="8" fill="#191913" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+            <line x1="120" y1="150" x2="120" y2="194" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+            <line x1="98" y1="172" x2="142" y2="172" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+            <circle cx="390" cy="172" r="30" fill="#0d0d0d" stroke="rgba(201,168,76,0.45)" stroke-width="1.5"/>
+            <circle cx="390" cy="172" r="20" fill="#111" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+            <circle cx="390" cy="172" r="8" fill="#191913" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+            <line x1="390" y1="150" x2="390" y2="194" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+            <line x1="368" y1="172" x2="412" y2="172" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+            <path d="M80 160 L475 160" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          </svg>
+          <div class="car-name">Veloce S</div>
+          <div class="car-model">Roadster · 2025</div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div class="spec-val">540<small>hp</small></div>
+              <div class="spec-key">Engine</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">3.4<small>s</small></div>
+              <div class="spec-key">0–100</div>
+            </div>
+          </div>
+          <div class="car-price"><small>from</small>€ 178,000</div>
+        </div>
+        <a href="#" class="car-btn">Discover</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="car-card">
+      <div class="car-bg bg-suv"></div>
+      <div class="car-overlay"></div>
+      <div class="car-card-inner">
+        <div class="car-tag"><span class="car-tag-dot"></span>Sport</div>
+        <div>
+          <svg class="car-svg" viewBox="0 0 500 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="250" cy="205" rx="220" ry="10" fill="rgba(201,168,76,0.05)"/>
+            <path d="M30 180 L50 130 L100 95 L200 75 L340 73 L430 85 L470 120 L475 180 L30 180Z" fill="#181810" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+            <path d="M98 128 L130 90 L200 73 L345 71 L415 82 L452 110 L460 128 L110 128Z" fill="#1c1c14" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+            <path d="M128 126 L148 94 L202 75 L346 73 L408 84 L440 108 L445 126Z" fill="rgba(160,210,240,0.04)" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+            <circle cx="120" cy="182" r="34" fill="#0d0d0d" stroke="rgba(201,168,76,0.45)" stroke-width="1.5"/>
+            <circle cx="120" cy="182" r="23" fill="#111" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+            <circle cx="120" cy="182" r="9" fill="#191913" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+            <line x1="120" y1="157" x2="120" y2="207" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="95" y1="182" x2="145" y2="182" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="103" y1="164" x2="137" y2="200" stroke="rgba(201,168,76,0.22)" stroke-width="1.5"/>
+            <line x1="137" y1="164" x2="103" y2="200" stroke="rgba(201,168,76,0.22)" stroke-width="1.5"/>
+            <circle cx="395" cy="182" r="34" fill="#0d0d0d" stroke="rgba(201,168,76,0.45)" stroke-width="1.5"/>
+            <circle cx="395" cy="182" r="23" fill="#111" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+            <circle cx="395" cy="182" r="9" fill="#191913" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+            <line x1="395" y1="157" x2="395" y2="207" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <line x1="370" y1="182" x2="420" y2="182" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <path d="M80 165 L475 165" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          </svg>
+          <div class="car-name">Veloce X</div>
+          <div class="car-model">Sport SUV · 2025</div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div class="spec-val">620<small>hp</small></div>
+              <div class="spec-key">Engine</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">3.1<small>s</small></div>
+              <div class="spec-key">0–100</div>
+            </div>
+          </div>
+          <div class="car-price"><small>from</small>€ 195,000</div>
+        </div>
+        <a href="#" class="car-btn">Discover</a>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="car-card">
+      <div class="car-bg bg-coupe"></div>
+      <div class="car-overlay"></div>
+      <div class="car-card-inner">
+        <div class="car-tag"><span class="car-tag-dot"></span>Limited</div>
+        <div>
+          <div class="car-name">Veloce C</div>
+          <div class="car-model">Coupé · 2025</div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div class="spec-val">480<small>hp</small></div>
+              <div class="spec-key">Engine</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">3.9<small>s</small></div>
+              <div class="spec-key">0–100</div>
+            </div>
+          </div>
+          <div class="car-price"><small>from</small>€ 142,000</div>
+        </div>
+        <a href="#" class="car-btn">Discover</a>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="car-card">
+      <div class="car-bg bg-sedan"></div>
+      <div class="car-overlay"></div>
+      <div class="car-card-inner">
+        <div class="car-tag"><span class="car-tag-dot"></span>Electric</div>
+        <div>
+          <div class="car-name">Veloce E</div>
+          <div class="car-model">Electric Sedan · 2025</div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div class="spec-val">850<small>hp</small></div>
+              <div class="spec-key">Power</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">2.4<small>s</small></div>
+              <div class="spec-key">0–100</div>
+            </div>
+          </div>
+          <div class="car-price"><small>from</small>€ 218,000</div>
+        </div>
+        <a href="#" class="car-btn">Discover</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section-experience" id="experience">
+  <div class="exp-grid">
+    <div class="exp-visual">
+      <div class="exp-circle"></div>
+      <div class="exp-circle"></div>
+      <div class="exp-big-num">25</div>
+      <div class="exp-center">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:300; color:var(--gold-light);">25</div>
+        <div style="font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:var(--grey);">Years of Excellence</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">The Veloce Experience</div>
+      <h2 class="section-title" style="margin-bottom:48px;">Why <em>Veloce</em><br>Is Different</h2>
+      <ul class="features-list">
+        <li class="feature-item">
+          <span class="feature-num">01</span>
+          <div>
+            <div class="feature-name">Hand-Assembled Precision</div>
+            <div class="feature-desc">Every vehicle is built by master craftsmen over 1,200 hours of meticulous assembly, ensuring tolerances measured in fractions of a millimeter.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <span class="feature-num">02</span>
+          <div>
+            <div class="feature-name">Bespoke Configuration</div>
+            <div class="feature-desc">Over 4,000 individual customization options allow you to express your singular vision — from hand-stitched leather to bespoke paint formulations.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <span class="feature-num">03</span>
+          <div>
+            <div class="feature-name">Lifetime Partnership</div>
+            <div class="feature-desc">Your dedicated Veloce advisor provides white-glove service from first contact through years of ownership, including annual performance reviews.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <span class="feature-num">04</span>
+          <div>
+            <div class="feature-name">Track Heritage Program</div>
+            <div class="feature-desc">Exclusive access to international circuit events, driver coaching from former champions, and a global ownership community.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section-testimonial" id="about">
+  <div class="testimonial-bg">"</div>
+  <p class="testimonial-quote reveal">"Veloce doesn't build cars. They sculpt the future of motion into something that makes your heart race before you even start the engine."</p>
+  <div class="testimonial-author reveal">— Alessandro Ferri, Veloce GT-R Owner Since 2019</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-contact" id="contact">
+  <div class="contact-left">
+    <h2 class="contact-title">Experience <em>Veloce</em><br>In Person</h2>
+    <p class="contact-sub">Private showrooms in Milan, Monaco, Dubai, and Tokyo</p>
+  </div>
+  <div class="contact-right">
+    <a href="#" class="btn-dark">Book Test Drive</a>
+    <a href="#" class="btn-outline-dark">Visit Showroom</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:300; letter-spacing:0.2em; color:var(--off-white);">VEL<span style="color:var(--gold)">O</span>CE</div>
+      <p>The pursuit of perfection has guided Veloce since 2000. We don't make many cars — we make exceptional ones.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Models</div>
+      <ul class="footer-links">
+        <li><a href="#">Veloce GT-R</a></li>
+        <li><a href="#">Veloce S Roadster</a></li>
+        <li><a href="#">Veloce X SUV</a></li>
+        <li><a href="#">Veloce Coupé</a></li>
+        <li><a href="#">Veloce E Electric</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Experience</div>
+      <ul class="footer-links">
+        <li><a href="#">Configure</a></li>
+        <li><a href="#">Test Drive</a></li>
+        <li><a href="#">Showrooms</a></li>
+        <li><a href="#">Track Events</a></li>
+        <li><a href="#">Ownership</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Veloce</a></li>
+        <li><a href="#">Heritage</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Veloce Automobili. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Expand cursor on hover
+  document.querySelectorAll('a, button, .car-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursor.style.background = 'rgba(201,168,76,0.4)';
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      cursor.style.background = 'var(--gold)';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Smooth nav highlight
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.opacity = a.getAttribute('href') === '#' + current ? '1' : '0.7';
+    });
+  });
+</script>
+</body>
+</html>
